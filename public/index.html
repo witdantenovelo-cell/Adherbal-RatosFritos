@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vida Marinha - Preservação</title>
+    <link rel="stylesheet" href="style.css" />
+      <!-- Bibliotecas -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.8.0/dist/tf.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+  <!-- Script principal -->
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container">
+            <h1>Vida Marinha - Preservação</h1>
+            <p>Conheça espécies ameaçadas e descubra como ajudar a protegê-las.</p>
+        </div>
+    </header>
+
+    <!-- Seção de curiosidades -->
+    <section id="curiosidades">
+        <div class="container">
+            <h2>Belezas do Fundo do Mar</h2>
+            <p>
+                O oceano é um mundo misterioso onde vivem seres de todas as formas e cores. 
+                Estrelas-do-mar, peixes tropicais, corais coloridos e conchas delicadas formam uma das paisagens mais belas da Terra.
+            </p>
+
+            <div class="galeria">
+                <img src="static/20251031_1622_Estrela-do-mar Girassol_simple_compose_01k8xve1g3fgh9yp6f4e9j4dee.png" alt="Estrela-do-mar">
+                <img src="static/20251031_1632_Conchas Marinhas Coloridas_simple_compose_01k8xvzcxpexttf03fjh82fs2y.png" alt="Conchas coloridas">
+                <img src="static/20251031_1629_Corais e Peixes Tropicais_simple_compose_01k8xvvex9fajvnk6teyw1pebc.png" alt="Coral e peixes tropicais">
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção sobre animais em extinção -->
+    <section id="extincao">
+        <div class="container">
+            <h2>Animais Marinhos em Extinção</h2>
+            <p>
+                Devido à poluição, pesca predatória e aquecimento global, muitas espécies marinhas estão desaparecendo.
+                Quando perdemos uma espécie, perdemos parte do equilíbrio da vida na Terra.
+            </p>
+
+            <ul class="lista-animais">
+                <li>🐢 <strong>Tartaruga-de-couro</strong> – ameaçada pela pesca e plásticos no mar.</li>
+                <li>🐚 <strong>Nautilus</strong> – um dos animais mais antigos do planeta.</li>
+                <li>🐟 <strong>Cavalo-marinho</strong> – sofre com a destruição de corais onde vive.</li>
+                <li>⭐ <strong>Estrela-do-mar girassol</strong> – afetada por vírus e poluição.</li>
+                <li>🐬 <strong>Boto cor-de-rosa</strong> – ameaçado pela poluição dos rios.</li>
+            </ul>
+
+            <div class="galeria">
+                <img src="static/20251112_0959_Megalodon Submerso_simple_compose_01k9w2aaepez3rn3mp5ymvv98m.png" alt="Tartaruga marinha">
+                <img src="static/20251107_1625_Cavalo Marinho Realista_simple_compose_01k9fwc6rafqcr682wqaagt9h1.png" alt="Cavalo-marinho">
+                <img src="static/20251031_1634_Baleia em Extinção_simple_compose_01k8xw62rfeh4v8sz7y25w7x8d.png" alt="Boto cor de rosa">
+            </div>
+
+            <p class="alerta">
+                Proteger os oceanos é proteger a nós mesmos. Sem o mar, não há vida.
+            </p>
+        </div>
+    </section>
+
+    <!-- Botões -->
+    <section id="botoes">
+        <div class="container">
+            <button id="abrirIA">IA de Reconhecimento</button>
+            <button id="btnAbrirChatbot">Chat-bot</button>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Vida Marinha | Preservar é amar</p>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+<df-messenger
+  intent="WELCOME"
+  chat-title="Robert"
+  agent-id="d396cafd-0d12-4f5a-bed2-ddbb355260d5"
+  language-code="pt-br"
+></df-messenger>
+    
+      <!-- Modal da câmera (inicialmente escondido) -->
+  <div id="cameraModal" class="modal" aria-hidden="true" style="display:none;">
+    <div class="modal-content">
+      <button id="fecharModal" class="botao-fechar" title="Fechar">❌</button>
+      <h2 class="modal-title">Reconhecimento Facial</h2>
+      <div class="video-wrap">
+        <video id="video" autoplay muted playsinline></video>
+      </div>
+      <div class="controls">
+        <button id="tirarFoto" class="botao-foto" title="Tirar foto">📸</button>
+      </div>
+      <p id="modalStatus" class="modal-status">Aguardando...</p>
+      <canvas id="fotoCanvas" style="display:none;"></canvas>
+    </div>
+  </div>
+
+</body>
+</html>
